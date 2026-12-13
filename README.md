@@ -2,6 +2,7 @@
 
 [![License: EUPL-1.2](https://img.shields.io/badge/License-EUPL--1.2-yellow.svg)](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 [![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/brienen/wasstraat_archeologische_data/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150499.svg)](https://doi.org/10.5281/zenodo.25150499)
 [![Python](https://img.shields.io/badge/python-3.11-3776ab.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ed.svg)](https://docs.docker.com/compose/)
 
@@ -268,4 +269,4 @@ In het project *Innovatie Wasstraat Archeologische Data* (2025-2026) is de Wasst
 
 ## Citeren
 
-Verwijs naar de Wasstraat met de gegevens uit [`CITATION.cff`](CITATION.cff); GitHub toont ze rechtsboven onder *Cite this repository*.
+Verwijs naar de Wasstraat met de gegevens uit [`CITATION.cff`](CITATION.cff); GitHub toont ze rechtsboven onder *Cite this repository*. Elke uitgebrachte versie is gearchiveerd bij Zenodo: [10.5281/zenodo.25150499](https://doi.org/10.5281/zenodo.25150499) verwijst altijd naar de nieuwste versie, en elke versie heeft daar ook een eigen DOI (versie 1.3.0: [10.5281/zenodo.25150500](https://doi.org/10.5281/zenodo.25150500)).
