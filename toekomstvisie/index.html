@@ -277,7 +277,7 @@
 <p class="admonition-title">Geen beschrijving van de huidige software</p>
 <p>Deze pagina beschrijft ideeën en ambities voor de verdere ontwikkeling van de Wasstraat. Niets op deze pagina bestaat nu in de code. Wat de Wasstraat vandaag doet, staat in <a href="../architectuur/systeem/">Architectuur</a>, de componentpagina's en <a href="../componenten/configuratie/">Configuratie</a>.</p>
 </div>
-<p>De Wasstraat is gebouwd voor de gemeente Delft en wordt via het innovatieproject van Stichting Reuvens uitgebreid tot een generiek systeem voor andere Nederlandse gemeenten. De ideeën hieronder komen uit het oorspronkelijke ontwerp en uit die uitbreiding.</p>
+<p>De Wasstraat is gebouwd voor de gemeente Delft en is in het project <em>Innovatie Wasstraat Archeologische Data</em> (2025-2026), met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens, generiek gemaakt voor andere Nederlandse gemeenten. De ideeën hieronder komen uit het oorspronkelijke ontwerp en uit dat project.</p>
 <h2 id="generiek-en-configureerbaar">Generiek en configureerbaar<a class="headerlink" href="#generiek-en-configureerbaar" title="Permanent link">&para;</a></h2>
 <p><strong>Nu:</strong> tabel- en kolomnamen staan in de harmonisatie-Excel, gemeente-specifieke correcties in <code>correcties.yml</code>, en de logica die daar niet in past in een gemeenteprofiel in Python. Een nieuwe artefactsoort of een nieuw objecttype vraagt een codewijziging.</p>
 <p><strong>Ambitie:</strong></p>
@@ -294,8 +294,8 @@
 <p>Een validatielaag waarin per gemeente regels voor de inhoud worden vastgelegd (een datering moet binnen een periode vallen, een diepte binnen redelijke grenzen, een code in de ABR voorkomen), met een rapport van overtredingen per run en een scherm om ze af te handelen.</p>
 <p><strong>Nu:</strong> de pipeline controleert coördinaten, telt records die niet te verwerken zijn, onleesbare databases en mislukte afbeeldingen, en legt dat vast in het verwerkingsrapport (zie <a href="../componenten/validatie/">Validatie en kwaliteitscontroles</a>).</p>
 <h2 id="semantisch-model-en-linked-open-data">Semantisch model en Linked Open Data<a class="headerlink" href="#semantisch-model-en-linked-open-data" title="Permanent link">&para;</a></h2>
-<p>Het gegevensmodel uitdrukken in de CIDOC CRM-familie (CRMarchaeo voor opgravingen en contexten, CRMsci voor analyses en dateringen) en aansluiten op het Gemeentelijk Gegevensmodel (GGM), zodat de data als Linked Open Data te publiceren is, met URI's per entiteit en verwijzingen naar externe thesauri. Het <a href="../diagrammen/#toekomstbeeld-semantisch-model">semantische model</a> schetst die inbedding.</p>
-<p><strong>Nu:</strong> het gegevensmodel is een eigen relationeel model in PostgreSQL (zie <a href="../architectuur/gegevensmodel/">Gegevensmodel</a>). Van de standaarden wordt alleen de ABR-thesaurus gebruikt: artefacten verwijzen naar ABR-materialen.</p>
+<p>Het gegevensmodel uitdrukken in de CIDOC CRM-familie (CRMarchaeo voor opgravingen en contexten, CRMsci voor analyses en dateringen), zodat de data als Linked Open Data te publiceren is, met URI's per entiteit en verwijzingen naar externe thesauri. Het <a href="../diagrammen/#toekomstbeeld-semantisch-model">semantische model</a> schetst die inbedding.</p>
+<p><strong>Nu:</strong> het gegevensmodel is een relationeel model in PostgreSQL dat het domeinmodel Archeologie van het Gemeentelijk Gegevensmodel (GGM) volgt (zie <a href="../architectuur/gegevensmodel/#aansluiting-op-het-ggm">Gegevensmodel</a>); een export volgens de databasedefinities van het GGM bestaat niet. Van de thesauri wordt alleen de ABR gebruikt: artefacten verwijzen naar ABR-materialen.</p>
 <h2 id="ontsluiting-en-uitwisseling">Ontsluiting en uitwisseling<a class="headerlink" href="#ontsluiting-en-uitwisseling" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Export naar DANS e-Depot en aansluiting op Archis.</li>

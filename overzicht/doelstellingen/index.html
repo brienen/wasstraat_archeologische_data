@@ -185,7 +185,7 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#2-open-source-en-openheid">2. Open Source en Openheid</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#3-integratie-met-gemeentelijk-gegevensmodel-ggm">3. Integratie met Gemeentelijk Gegevensmodel (GGM)</a>
+    <li class="toctree-l3"><a class="reference internal" href="#3-aansluiting-op-het-gemeentelijk-gegevensmodel-ggm">3. Aansluiting op het Gemeentelijk Gegevensmodel (GGM)</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#4-ondersteuning-van-meerdere-gemeenten">4. Ondersteuning van Meerdere Gemeenten</a>
     </li>
@@ -199,7 +199,7 @@
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#succescriteria">Succescriteria</a>
+    <li class="toctree-l2"><a class="reference internal" href="#stand-per-succescriterium">Stand per succescriterium</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#leeswijzer">Leeswijzer</a>
     </li>
@@ -287,103 +287,121 @@
               
                 <h1 id="doelstellingen-onze-ambities">Doelstellingen: Onze Ambities<a class="headerlink" href="#doelstellingen-onze-ambities" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Ambities</p>
-<p>Deze pagina beschrijft de doelen van het project. Een deel is gerealiseerd (een configureerbare pipeline, open source, installatie uit gepubliceerde images), een deel is toekomstvisie; dat staat apart in <a href="../../toekomstvisie/">Toekomstvisie</a>.</p>
+<p class="admonition-title">Doelen en stand</p>
+<p>Deze pagina beschrijft de doelen van het project en per doel wat ervan is gerealiseerd. Wat nog ambitie is, staat uitgewerkt in <a href="../../toekomstvisie/">Toekomstvisie</a>.</p>
 </div>
 <h2 id="kernvisie">Kernvisie<a class="headerlink" href="#kernvisie" title="Permanent link">&para;</a></h2>
 <p>Wasstraat streeft ernaar om archeologische data-integratie van een moeizame, handmatige bezigheid om te vormen naar een <strong>generieke, configureerbare toolbox</strong> die meerdere Nederlandse gemeenten kan bedienen.</p>
 <h2 id="strategische-doelen">Strategische Doelen<a class="headerlink" href="#strategische-doelen" title="Permanent link">&para;</a></h2>
 <h3 id="1-generieke-en-configureerbare-aanpak">1. Generieke en Configureerbare Aanpak<a class="headerlink" href="#1-generieke-en-configureerbare-aanpak" title="Permanent link">&para;</a></h3>
-<p><strong>Doel:</strong> Het systeem moet werk voor diverse gemeenten, zonder dat de code voor elk geval opnieuw geschreven hoeft te worden.</p>
-<p><strong>Implementatie:</strong></p>
+<p><strong>Doel:</strong> Het systeem moet werken voor diverse gemeenten, zonder dat de code voor elk geval opnieuw geschreven hoeft te worden.</p>
+<p><strong>Gerealiseerd:</strong></p>
 <ul>
-<li><strong>Metagegevens-gestuurde mapping</strong>: Transformatieregels worden gespecificeerd als configuratie, niet gehard-coded</li>
-<li><strong>Plug-and-play connectors</strong>: Nieuwe databronnen kunnen worden toegevoegd via configuratie</li>
-<li><strong>Crossviews</strong> (toekomstvisie): verbanden tussen bronnen zichtbaar maken</li>
-<li><strong>Themaplaten</strong>: Herbruikbare transformatiepatterns voor veelvoorkomende gegevenstypen</li>
+<li><strong>Configuratie-gestuurde mapping</strong>: tabel- en kolomnamen van de bronnen staan in de harmonisatie-Excel, niet in de code</li>
+<li><strong>Correcties buiten de code</strong>: afwijkende codes, uit te sluiten paden en voorrangsregels staan in <code>correcties.yml</code></li>
+<li><strong>Gemeenteprofielen</strong>: de logica voor het herkennen van projectcodes en bestandsnamen staat per gemeente in een profiel</li>
+<li><strong>Synthetische voorbeelddata</strong> waarmee de hele keten zonder Delftse data te doorlopen is, met het Delftse profiel en met het basisprofiel</li>
 </ul>
-<p>Dit maakt migratie naar andere gemeenten veel sneller en goedkoper.</p>
+<p><strong>Ambitie:</strong> nieuwe objecttypen volledig vanuit de configuratie, profielen als configuratie in plaats van code, en crossviews die verbanden tussen bronnen zichtbaar maken (zie <a href="../../toekomstvisie/">Toekomstvisie</a>).</p>
+<p>Zie <a href="../../componenten/configuratie/">Configuratie</a> en <a href="../../componenten/gemeenteprofielen/">Gemeenteprofielen</a>.</p>
 <h3 id="2-open-source-en-openheid">2. Open Source en Openheid<a class="headerlink" href="#2-open-source-en-openheid" title="Permanent link">&para;</a></h3>
-<p><strong>Doel:</strong> Transparantie, herbruikbaarheid, en langterm duurzaamheid.</p>
-<p><strong>Implementatie:</strong></p>
+<p><strong>Doel:</strong> Transparantie, herbruikbaarheid en duurzaamheid op de lange termijn.</p>
+<p><strong>Gerealiseerd:</strong></p>
 <ul>
-<li>Uitgifte onder <strong>EUPL-licentie</strong> (open source, commercieel gebruik toegestaan)</li>
-<li>Volledige code en documentatie op <strong>GitHub</strong> gepubliceerd</li>
-<li>Community-driven ontwikkeling met bijdragen van andere gemeenten</li>
-<li>Geen vendor lock-in; gebruikers kunnen het systeem aanpassen</li>
+<li>Uitgifte onder de <strong>EUPL-1.2</strong> (open source, commercieel gebruik toegestaan)</li>
+<li>Volledige code en documentatie openbaar op <strong>GitHub</strong></li>
+<li>Kant-en-klare images per versie, zodat een gemeente installeert zonder te bouwen (zie <a href="../../deployment/installatie-met-images/">Installatie met images</a>)</li>
+<li>Geen vendor lock-in: gebruikers kunnen het systeem aanpassen</li>
+<li>Bijdragen van buiten zijn welkom; de gemeente Den Haag droeg verbeteringen bij aan installatie en configuratie</li>
 </ul>
 <div class="admonition quote">
 <p class="admonition-title">Publieke Waarde</p>
-<p>Open source zorgt ervoor dat investeringen in data-harmonisatie geld oplevert voor de gehele publieke sector, niet slechts voor één organisatie.</p>
+<p>Open source zorgt ervoor dat investeringen in data-harmonisatie iets opleveren voor de gehele publieke sector, niet slechts voor één organisatie.</p>
 </div>
-<h3 id="3-integratie-met-gemeentelijk-gegevensmodel-ggm">3. Integratie met Gemeentelijk Gegevensmodel (GGM)<a class="headerlink" href="#3-integratie-met-gemeentelijk-gegevensmodel-ggm" title="Permanent link">&para;</a></h3>
+<h3 id="3-aansluiting-op-het-gemeentelijk-gegevensmodel-ggm">3. Aansluiting op het Gemeentelijk Gegevensmodel (GGM)<a class="headerlink" href="#3-aansluiting-op-het-gemeentelijk-gegevensmodel-ggm" title="Permanent link">&para;</a></h3>
 <p><strong>Doel:</strong> Aansluiting bij de standaard data-architectuur van gemeenten.</p>
-<p><strong>Implementatie:</strong></p>
-<ul>
-<li>Mapping van archeologische entiteiten naar <strong>GGM-concepten</strong></li>
-<li>Compatibiliteit met common data models</li>
-<li>Facilitering van data-uitwisseling met andere gemeentelijke informatiesystemen (gebouwen, kadaster, etc.)</li>
-</ul>
-<p>Dit maakt het mogelijk om archeologische data naast andere basisregistraties te positioneren.</p>
+<p><strong>Gerealiseerd:</strong> het gegevensmodel van de Wasstraat volgt het domeinmodel Archeologie van het <a href="https://www.gemeentelijkgegevensmodel.nl">GGM</a>: dezelfde kernentiteiten (project, vindplaats, put, vlak, spoor, vulling, vondst, artefact) en hetzelfde depotmodel. De Wasstraat brengt gemeentelijke data daarmee naar een model dat landelijk voor gemeenten is gedefinieerd. Zie <a href="../../architectuur/gegevensmodel/#aansluiting-op-het-ggm">Gegevensmodel</a> voor de entiteiten naast elkaar.</p>
+<p><strong>Ambitie:</strong> uitwisseling met andere gemeentelijke informatiesystemen (gebouwen, kadaster, vergunningen) via het GGM, en een export volgens de databasedefinities van het GGM.</p>
 <h3 id="4-ondersteuning-van-meerdere-gemeenten">4. Ondersteuning van Meerdere Gemeenten<a class="headerlink" href="#4-ondersteuning-van-meerdere-gemeenten" title="Permanent link">&para;</a></h3>
-<p><strong>Doel:</strong> Schaalbare deployment naar Nederlandse gemeenten.</p>
-<p><strong>Ambities:</strong></p>
+<p><strong>Doel:</strong> De Wasstraat inzetbaar maken voor andere Nederlandse gemeenten dan Delft.</p>
+<p><strong>Gerealiseerd:</strong> de Wasstraat is generiek gemaakt in het project <em>Innovatie Wasstraat Archeologische Data</em> (2025-2026), met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens. De Delftse aannames zijn uit de code gehaald; een gemeente stelt de Wasstraat in met een gemeenteprofiel, de harmonisatie-Excel en <code>correcties.yml</code>, en installeert hem uit gepubliceerde images.</p>
+<p><strong>Ambitie:</strong></p>
 <ul>
-<li>Uitbreiding vanuit Delft naar minstens 5-10 andere gemeenten in eerste fase</li>
-<li>Harmonisatie van methodologieën tussen gemeenten</li>
-<li>Shared learnings en best practices</li>
+<li>Toepassing bij meer gemeenten, onder meer bij de overstap naar een nieuw registratiesysteem</li>
+<li>Harmonisatie van werkwijzen tussen gemeenten</li>
+<li>Gedeelde lessen en voorbeelden</li>
 </ul>
-<p><strong>Stichting Reuvens Innovatieproject:</strong></p>
-<p>Dit ambitie wordt ondersteund via het innovatieproject van Stichting Reuvens, dat Wasstraat financiert als generieke oplossing voor Nederlandse erfgoeddata.</p>
 <h3 id="5-fair-data-principes">5. FAIR Data Principes<a class="headerlink" href="#5-fair-data-principes" title="Permanent link">&para;</a></h3>
-<p><strong>Doel:</strong> Archeologische gegevens moeten aan het FAIR-stelsel voldoen.</p>
-<p><strong>Implementatie:</strong></p>
-<ul>
-<li><strong>F (Findable)</strong>: Metadata-indexering via nationale zoekdiensten</li>
-<li><strong>A (Accessible)</strong>: Publieke interfaces en API's voor gegevenstoegang</li>
-<li><strong>I (Interoperable)</strong>: Gebruik van standaard RDF, CIDOC CRM, URIs</li>
-<li><strong>R (Reusable)</strong>: Duidelijke licenties, provenance-tracking, documentatie</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">FAIR in Praktijk</p>
-<p>Een onderzoeker aan de Universiteit van Amsterdam kan op dezelfde manier gegevens uit Delft, Utrecht en Amsterdam bevragen.</p>
-</div>
+<p><strong>Doel:</strong> Archeologische gegevens moeten aan de FAIR-principes voldoen.</p>
+<table>
+<thead>
+<tr>
+<th>Principe</th>
+<th>Gerealiseerd</th>
+<th>Ambitie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F (Findable)</strong></td>
+<td>Zoekindex over alle gegevens binnen de installatie</td>
+<td>Metadata vindbaar via landelijke zoekdiensten</td>
+</tr>
+<tr>
+<td><strong>A (Accessible)</strong></td>
+<td>Webapplicatie en eerste API-endpoints</td>
+<td>Publieke interfaces en API's</td>
+</tr>
+<tr>
+<td><strong>I (Interoperable)</strong></td>
+<td>Eén doelmodel dat het GGM volgt; ABR-thesaurus voor materialen</td>
+<td>RDF, CIDOC CRM en URI's per entiteit</td>
+</tr>
+<tr>
+<td><strong>R (Reusable)</strong></td>
+<td>Open licentie, het bronrecord bewaard bij elk resultaat, documentatie</td>
+<td>Gepubliceerde datasets met herkomstgegevens</td>
+</tr>
+</tbody>
+</table>
 <h3 id="6-aansluiting-nationale-standaarden">6. Aansluiting Nationale Standaarden<a class="headerlink" href="#6-aansluiting-nationale-standaarden" title="Permanent link">&para;</a></h3>
 <p><strong>Doel:</strong> Integratie met landelijke erfgoed-infrastructuur.</p>
-<p><strong>Standaarden en Registers:</strong></p>
 <table>
 <thead>
 <tr>
 <th>Standaard</th>
 <th>Doel</th>
+<th>Stand</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>ABR</strong> (Archeologische Basisregistratie)</td>
-<td>Nationale definitie van archeologische concepten</td>
+<td><strong>ABR</strong> (Archeologisch Basisregister)</td>
+<td>Landelijke definitie van archeologische begrippen</td>
+<td>Gerealiseerd: artefacten verwijzen naar ABR-materialen en -submaterialen</td>
+</tr>
+<tr>
+<td><strong>GGM</strong></td>
+<td>Gemeentelijk Gegevensmodel</td>
+<td>Gerealiseerd: het gegevensmodel volgt het domeinmodel Archeologie</td>
 </tr>
 <tr>
 <td><strong>Archis</strong></td>
-<td>Landelijk informatiesysteem voor erfgoed</td>
+<td>Landelijk archeologisch informatiesysteem</td>
+<td>Ambitie</td>
 </tr>
 <tr>
 <td><strong>CIDOC CRM</strong></td>
-<td>Semantische beschrijving van culturele objecten</td>
+<td>Semantische beschrijving van cultureel erfgoed</td>
+<td>Ambitie</td>
 </tr>
 <tr>
 <td><strong>DANS e-Depot</strong></td>
-<td>Lange-termijn archivering van onderzoeksdata</td>
+<td>Langetermijnarchivering van onderzoeksdata</td>
+<td>Ambitie</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Implementatie:</strong></p>
-<ul>
-<li>URIs die verwijzen naar ABR-thesaurus termen</li>
-<li>Export naar CIDOC CRM-RDF voor interoperabiliteit</li>
-<li>Mogelijkheid om datasets aan te leveren aan DANS voor archivering</li>
-<li>Aansluiting op Archis voor landelijk overzicht</li>
-</ul>
 <h3 id="7-technische-innovatie">7. Technische Innovatie<a class="headerlink" href="#7-technische-innovatie" title="Permanent link">&para;</a></h3>
 <p><strong>Doel:</strong> Demonstratie van geavanceerde data-engineering technieken.</p>
 <p><strong>Technologische Highlights:</strong></p>
@@ -405,18 +423,45 @@
 <li><strong>Exports naar BI-gereedschap</strong> zoals Power BI of Tableau (ambitie)</li>
 <li><strong>Rapporten</strong>: automatisch gegenereerde overzichten en analyses (ambitie; per verwerkingsrun is er al een verwerkingsrapport)</li>
 </ul>
-<div class="admonition success">
-<p class="admonition-title">Inclusieve Benadering</p>
-<p>Van niet-technische erfgoed-curators tot data scientists: iedereen vindt een interface die past.</p>
-</div>
-<h2 id="succescriteria">Succescriteria<a class="headerlink" href="#succescriteria" title="Permanent link">&para;</a></h2>
-<p>De realisatie van Wasstraat is succesvol wanneer:</p>
-<p>✓ <strong>Generieke software</strong> die zonder code-aanpassingen in ≥3 gemeenten is ingezet
-✓ <strong>Open source community</strong> met bijdragen van organisaties buiten E-Space
-✓ <strong>FAIR-gevalideerde datasets</strong> beschikbaar via nationale portals
-✓ <strong>Onderzoeksresultaten</strong> gebaseerd op Wasstraat-data gepubliceerd in toonaangevende vakliteratuur
-✓ <strong>Kosteneffectiviteit</strong> aangetoond: harmonisatie in minder tijd tegen lagere kosten
-✓ <strong>Duurzaamheid</strong> gegarandeerd via Stichting Reuvens als host-organisatie</p>
+<h2 id="stand-per-succescriterium">Stand per succescriterium<a class="headerlink" href="#stand-per-succescriterium" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Criterium</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generieke software</strong> die zonder code-aanpassingen bij meerdere gemeenten is in te zetten</td>
+<td>Gerealiseerd als software: de Delftse collectie is er volledig mee verwerkt, en de keten is getest met synthetische data met het Delftse profiel en het basisprofiel. Een gemeente met een eigen naamgeving van bestanden heeft daarvoor een eigen profiel nodig</td>
+</tr>
+<tr>
+<td><strong>Open source</strong> met bijdragen van organisaties buiten E-Space</td>
+<td>Gerealiseerd: bijdragen van de gemeente Den Haag</td>
+</tr>
+<tr>
+<td><strong>Aansluiting op het GGM</strong></td>
+<td>Gerealiseerd: het gegevensmodel volgt het domeinmodel Archeologie</td>
+</tr>
+<tr>
+<td><strong>FAIR-datasets</strong> beschikbaar via landelijke portalen</td>
+<td>Ambitie</td>
+</tr>
+<tr>
+<td><strong>Onderzoek</strong> op basis van data uit de Wasstraat</td>
+<td>Ambitie</td>
+</tr>
+<tr>
+<td><strong>Kosteneffectiviteit</strong> van harmonisatie met de Wasstraat</td>
+<td>Niet gemeten</td>
+</tr>
+<tr>
+<td><strong>Beheer</strong> na afloop van het innovatieproject</td>
+<td>E-Space beheert de repository; afspraken met afnemers over beheer en het terugleveren van verbeteringen zijn een vervolgstap</td>
+</tr>
+</tbody>
+</table>
 <h2 id="leeswijzer">Leeswijzer<a class="headerlink" href="#leeswijzer" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Voor context over waarom dit project nodig is, zie <a href="../inleiding/">Inleiding</a></li>

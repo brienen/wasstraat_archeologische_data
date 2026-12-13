@@ -216,6 +216,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#standaarden">Standaarden</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#aansluiting-op-het-ggm">Aansluiting op het GGM</a>
+    </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../stack/">Technische stack</a>
@@ -702,8 +704,64 @@
 <ul>
 <li><strong>ABR</strong>: de thesaurus staat in <code>Def_ABR</code>; artefacten verwijzen naar materiaal en submateriaal (uit de kolommen <code>ABR-materiaal</code> en <code>ABR-submateriaal</code> van de harmonisatie-Excel) en gebruikers kunnen extra ABR-materialen koppelen.</li>
 <li><strong>Rijksdriehoek en WGS84</strong>: projecten hebben beide coördinaten en een PostGIS-punt in WGS84 (EPSG:4326) voor de kaart.</li>
-<li>Een vertaling naar CIDOC CRM, GGM of Linked Open Data bestaat nog niet; zie <a href="../../toekomstvisie/">Toekomstvisie</a>.</li>
+<li><strong>GGM</strong>: het model volgt het domeinmodel Archeologie van het Gemeentelijk Gegevensmodel, zie <a href="#aansluiting-op-het-ggm">Aansluiting op het GGM</a>.</li>
+<li>Een vertaling naar CIDOC CRM of Linked Open Data bestaat nog niet; zie <a href="../../toekomstvisie/">Toekomstvisie</a>.</li>
 </ul>
+<h2 id="aansluiting-op-het-ggm">Aansluiting op het GGM<a class="headerlink" href="#aansluiting-op-het-ggm" title="Permanent link">&para;</a></h2>
+<p>Het <a href="https://www.gemeentelijkgegevensmodel.nl">Gemeentelijk Gegevensmodel</a> (GGM) bevat een domeinmodel Archeologie, onder Erfgoed in het domein Sport, Cultuur en Recreatie. Het gegevensmodel van de Wasstraat volgt dat domeinmodel: dezelfde kernentiteiten met dezelfde onderlinge verwijzingen. De vergelijking hieronder is gemaakt met uitgave 2.5.1 van het GGM (12 mei 2026); de beschrijving en de databasedefinities staan in de <a href="https://github.com/Gemeente-Delft/Gemeentelijk-Gegevensmodel/blob/master/docs/domeinen/archeologie.md">repository van het GGM</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Wasstraat</th>
+<th>GGM, domeinmodel Archeologie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Def_Project</code></td>
+<td>Project</td>
+</tr>
+<tr>
+<td><code>Def_Vindplaats</code></td>
+<td>Vindplaats</td>
+</tr>
+<tr>
+<td><code>Def_Put</code>, <code>Def_Vlak</code>, <code>Def_Spoor</code>, <code>Def_Vulling</code>, <code>Def_Vondst</code></td>
+<td>Put, Vlak, Spoor, Vulling, Vondst</td>
+</tr>
+<tr>
+<td><code>Def_Artefact</code> met de kolom <code>artefactsoort</code></td>
+<td>Artefact en Artefactsoort</td>
+</tr>
+<tr>
+<td><code>Def_Stelling</code></td>
+<td>Stelling</td>
+</tr>
+<tr>
+<td><code>Def_Standplaats</code></td>
+<td>Magazijnlocatie</td>
+</tr>
+<tr>
+<td><code>Def_Plaatsing</code></td>
+<td>Magazijnplaatsing</td>
+</tr>
+<tr>
+<td><code>Def_Doos</code></td>
+<td>Doos</td>
+</tr>
+<tr>
+<td><code>Def_Bestand</code> (foto, tekening, rapport)</td>
+<td>Document</td>
+</tr>
+</tbody>
+</table>
+<p>Wat niet overeenkomt:</p>
+<ul>
+<li><strong>Alleen in de Wasstraat:</strong> monsters (<code>Def_Monster</code>, <code>Def_Monster_Botanie</code>, <code>Def_Monster_Schelp</code>) met hun determinatietabellen, de ABR-thesaurus (<code>Def_ABR</code>), de specifieke kolommen per artefactsoort en de gebruikerstabellen voor bruiklenen en conservering.</li>
+<li><strong>Alleen in het GGM:</strong> Boring, Kaart, Archeologiebesluit en Locatie (de hoekpunten van een project of put); de Wasstraat legt de locatie van een project vast als punt.</li>
+<li><strong>Namen en velden</strong> komen niet één op één overeen: de tabellen van de Wasstraat heten <code>Def_&lt;soort&gt;</code> en hebben eigen kolommen voor sleutels en herkomst (zie <a href="#gemeenschappelijke-kolommen">Gemeenschappelijke kolommen</a>).</li>
+</ul>
+<p>De Wasstraat maakt de tabellen aan uit <code>models.py</code>, niet uit de databasedefinities van het GGM. Een export die de data volgens die definities aanlevert, bestaat niet.</p>
               
             </div>
           </div>
