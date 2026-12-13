@@ -1,7 +1,7 @@
 # Wasstraat Archeologische Data
 
 [![License: EUPL-1.2](https://img.shields.io/badge/License-EUPL--1.2-yellow.svg)](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](https://github.com/brienen/wasstraat_archeologische_data/releases)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/brienen/wasstraat_archeologische_data/releases)
 [![Python](https://img.shields.io/badge/python-3.11-3776ab.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ed.svg)](https://docs.docker.com/compose/)
 
