@@ -3,7 +3,7 @@
 !!! warning "Geen beschrijving van de huidige software"
     Deze pagina beschrijft ideeën en ambities voor de verdere ontwikkeling van de Wasstraat. Niets op deze pagina bestaat nu in de code. Wat de Wasstraat vandaag doet, staat in [Architectuur](architectuur/systeem.md), de componentpagina's en [Configuratie](componenten/configuratie.md).
 
-De Wasstraat is gebouwd voor de gemeente Delft en wordt via het innovatieproject van Stichting Reuvens uitgebreid tot een generiek systeem voor andere Nederlandse gemeenten. De ideeën hieronder komen uit het oorspronkelijke ontwerp en uit die uitbreiding.
+De Wasstraat is gebouwd voor de gemeente Delft en is in het project *Innovatie Wasstraat Archeologische Data* (2025-2026), met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens, generiek gemaakt voor andere Nederlandse gemeenten. De ideeën hieronder komen uit het oorspronkelijke ontwerp en uit dat project.
 
 ## Generiek en configureerbaar
 
@@ -30,9 +30,9 @@ Een validatielaag waarin per gemeente regels voor de inhoud worden vastgelegd (e
 
 ## Semantisch model en Linked Open Data
 
-Het gegevensmodel uitdrukken in de CIDOC CRM-familie (CRMarchaeo voor opgravingen en contexten, CRMsci voor analyses en dateringen) en aansluiten op het Gemeentelijk Gegevensmodel (GGM), zodat de data als Linked Open Data te publiceren is, met URI's per entiteit en verwijzingen naar externe thesauri. Het [semantische model](diagrammen.md#toekomstbeeld-semantisch-model) schetst die inbedding.
+Het gegevensmodel uitdrukken in de CIDOC CRM-familie (CRMarchaeo voor opgravingen en contexten, CRMsci voor analyses en dateringen), zodat de data als Linked Open Data te publiceren is, met URI's per entiteit en verwijzingen naar externe thesauri. Het [semantische model](diagrammen.md#toekomstbeeld-semantisch-model) schetst die inbedding.
 
-**Nu:** het gegevensmodel is een eigen relationeel model in PostgreSQL (zie [Gegevensmodel](architectuur/gegevensmodel.md)). Van de standaarden wordt alleen de ABR-thesaurus gebruikt: artefacten verwijzen naar ABR-materialen.
+**Nu:** het gegevensmodel is een relationeel model in PostgreSQL dat het domeinmodel Archeologie van het Gemeentelijk Gegevensmodel (GGM) volgt (zie [Gegevensmodel](architectuur/gegevensmodel.md#aansluiting-op-het-ggm)); een export volgens de databasedefinities van het GGM bestaat niet. Van de thesauri wordt alleen de ABR gebruikt: artefacten verwijzen naar ABR-materialen.
 
 ## Ontsluiting en uitwisseling
 

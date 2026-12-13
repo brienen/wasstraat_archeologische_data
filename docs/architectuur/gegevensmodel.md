@@ -146,4 +146,29 @@ De laadstap neemt van elk document alleen de velden mee die als kolom in de tabe
 
 - **ABR**: de thesaurus staat in `Def_ABR`; artefacten verwijzen naar materiaal en submateriaal (uit de kolommen `ABR-materiaal` en `ABR-submateriaal` van de harmonisatie-Excel) en gebruikers kunnen extra ABR-materialen koppelen.
 - **Rijksdriehoek en WGS84**: projecten hebben beide coördinaten en een PostGIS-punt in WGS84 (EPSG:4326) voor de kaart.
-- Een vertaling naar CIDOC CRM, GGM of Linked Open Data bestaat nog niet; zie [Toekomstvisie](../toekomstvisie.md).
+- **GGM**: het model volgt het domeinmodel Archeologie van het Gemeentelijk Gegevensmodel, zie [Aansluiting op het GGM](#aansluiting-op-het-ggm).
+- Een vertaling naar CIDOC CRM of Linked Open Data bestaat nog niet; zie [Toekomstvisie](../toekomstvisie.md).
+
+## Aansluiting op het GGM
+
+Het [Gemeentelijk Gegevensmodel](https://www.gemeentelijkgegevensmodel.nl) (GGM) bevat een domeinmodel Archeologie, onder Erfgoed in het domein Sport, Cultuur en Recreatie. Het gegevensmodel van de Wasstraat volgt dat domeinmodel: dezelfde kernentiteiten met dezelfde onderlinge verwijzingen. De vergelijking hieronder is gemaakt met uitgave 2.5.1 van het GGM (12 mei 2026); de beschrijving en de databasedefinities staan in de [repository van het GGM](https://github.com/Gemeente-Delft/Gemeentelijk-Gegevensmodel/blob/master/docs/domeinen/archeologie.md).
+
+| Wasstraat | GGM, domeinmodel Archeologie |
+|-----------|------------------------------|
+| `Def_Project` | Project |
+| `Def_Vindplaats` | Vindplaats |
+| `Def_Put`, `Def_Vlak`, `Def_Spoor`, `Def_Vulling`, `Def_Vondst` | Put, Vlak, Spoor, Vulling, Vondst |
+| `Def_Artefact` met de kolom `artefactsoort` | Artefact en Artefactsoort |
+| `Def_Stelling` | Stelling |
+| `Def_Standplaats` | Magazijnlocatie |
+| `Def_Plaatsing` | Magazijnplaatsing |
+| `Def_Doos` | Doos |
+| `Def_Bestand` (foto, tekening, rapport) | Document |
+
+Wat niet overeenkomt:
+
+- **Alleen in de Wasstraat:** monsters (`Def_Monster`, `Def_Monster_Botanie`, `Def_Monster_Schelp`) met hun determinatietabellen, de ABR-thesaurus (`Def_ABR`), de specifieke kolommen per artefactsoort en de gebruikerstabellen voor bruiklenen en conservering.
+- **Alleen in het GGM:** Boring, Kaart, Archeologiebesluit en Locatie (de hoekpunten van een project of put); de Wasstraat legt de locatie van een project vast als punt.
+- **Namen en velden** komen niet één op één overeen: de tabellen van de Wasstraat heten `Def_<soort>` en hebben eigen kolommen voor sleutels en herkomst (zie [Gemeenschappelijke kolommen](#gemeenschappelijke-kolommen)).
+
+De Wasstraat maakt de tabellen aan uit `models.py`, niet uit de databasedefinities van het GGM. Een export die de data volgens die definities aanlevert, bestaat niet.

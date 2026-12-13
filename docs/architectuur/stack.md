@@ -79,7 +79,7 @@ Flask draait achter Apache en heeft geen hostpoort; `ProxyFix` van Werkzeug neem
 |-----------|---------|
 | **ABR** | Archeologisch Basisregister, ingelezen uit een Excel-export. Vooral materialen en submaterialen worden gebruikt |
 | **Rijksdriehoek (EPSG:28992)** | Coördinaten uit de brondata, omgerekend naar WGS84 voor de kaart |
-| **GGM** | Gemeentelijk Gegevensmodel: referentie voor het doelmodel; een vertaling bestaat nog niet (zie [Toekomstvisie](../toekomstvisie.md)) |
+| **GGM** | Gemeentelijk Gegevensmodel: het gegevensmodel volgt het domeinmodel Archeologie van het GGM (zie [Gegevensmodel](gegevensmodel.md#aansluiting-op-het-ggm)); een export volgens de databasedefinities van het GGM bestaat niet |
 
 ## Ontwikkelen en testen
 
