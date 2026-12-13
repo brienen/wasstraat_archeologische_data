@@ -1,7 +1,8 @@
 # Wasstraat Archeologische Data
 
 [![License: EUPL-1.2](https://img.shields.io/badge/License-EUPL--1.2-yellow.svg)](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
-[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](https://github.com/brienen/wasstraat_archeologische_data/releases)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/brienen/wasstraat_archeologische_data/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150499.svg)](https://doi.org/10.5281/zenodo.25150499)
 [![Python](https://img.shields.io/badge/python-3.11-3776ab.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/docker-compose-2496ed.svg)](https://docs.docker.com/compose/)
 
@@ -13,7 +14,7 @@
 
 De Wasstraat functioneert als een digitale wasstraat voor archeologische data. Verspreide bronbestanden — Access-databases, Excel-sheets, foto's, rapporten en GIS-bestanden — worden geautomatiseerd ingelezen, opgeschoond, gekoppeld en gestructureerd opgeslagen.
 
-Ontwikkeld voor de **gemeente Delft**, waar meer dan 1.000 opgravingen met tienduizenden foto's, vondstlijsten en rapporten (bijna 1 Terabyte aan data) zijn gedigitaliseerd.
+Ontwikkeld voor de **gemeente Delft**, waar meer dan 1.000 opgravingen met tienduizenden foto's, vondstlijsten en rapporten (bijna 1 Terabyte aan data) zijn gedigitaliseerd. Sinds 2026 is de Wasstraat generiek: een andere gemeente stelt hem in met een gemeenteprofiel, een Excel-bestand met de vertaling van eigen tabel- en kolomnamen en een bestand met correcties, en installeert hem uit gepubliceerde images (zie [Installatie met images](https://brienen.github.io/wasstraat_archeologische_data/deployment/installatie-met-images/)).
 
 ## Documentatie 
 
@@ -64,7 +65,7 @@ Het verwerken van alle archeologische data is uitgewerkt in procesmodellen in [A
 | **Depotgegevens** | Stelling, Standplaats, Plaatsing, Doos |
 | **Bestanden** | Foto's, Tekeningen, Rapporten — elk met automatische metadata-extractie |
 | **Artefacten** | Aardewerk, Glas, Metaal, Hout, Steen, Leer, Dierlijk Bot, Menselijk Bot, Kleipijp, Bouwaardewerk, Munt, Schelp, Textiel |
-| **Standaarden** | [ABR](https://thesaurus.cultureelerfgoed.nl/search;schemes=abr:b6df7840-67bf-48bd-aa56-7ee39435d2ed), GGM, CIDOC CRM, DANS e-Depot, Archis |
+| **Standaarden** | [ABR](https://thesaurus.cultureelerfgoed.nl/search;schemes=abr:b6df7840-67bf-48bd-aa56-7ee39435d2ed) en [GGM](https://www.gemeentelijkgegevensmodel.nl) (domeinmodel Archeologie); CIDOC CRM, DANS e-Depot en Archis als ambitie |
 
 Elke artefactcategorie kent eigen specifieke velden:
 
@@ -264,4 +265,8 @@ Dit project is uitgegeven onder de [EUPL-1.2 licentie](https://joinup.ec.europa.
 ## Contact
 
 Ontwikkeld door **E-Space** (Arjen Brienen) in opdracht van de gemeente Delft.
-Het project wordt uitgebreid tot een generiek systeem voor andere Nederlandse gemeenten via Stichting Reuvens.
+In het project *Innovatie Wasstraat Archeologische Data* (2025-2026) is de Wasstraat generiek gemaakt voor andere Nederlandse gemeenten, met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens.
+
+## Citeren
+
+Verwijs naar de Wasstraat met de gegevens uit [`CITATION.cff`](CITATION.cff); GitHub toont ze rechtsboven onder *Cite this repository*. Elke uitgebrachte versie is gearchiveerd bij Zenodo: [10.5281/zenodo.25150499](https://doi.org/10.5281/zenodo.25150499) verwijst altijd naar de nieuwste versie, en elke versie heeft daar ook een eigen DOI (versie 1.3.0: [10.5281/zenodo.25150500](https://doi.org/10.5281/zenodo.25150500)).

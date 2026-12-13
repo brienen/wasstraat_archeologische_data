@@ -155,6 +155,6 @@ De technische complexiteit van archeologische data-integratie is aanzienlijk. Wa
 1. **Polymorfische opslag** in MongoDB, met een relationeel eindmodel in PostgreSQL
 2. **Configuratie-gestuurde harmonisatie** (harmonisatie-Excel, `correcties.yml`, gemeenteprofielen)
 3. **Stabiele sleutels en herleidbaarheid** tot elk bronbestand
-4. **Aansluiting op standaarden**: de ABR nu, GGM en CIDOC CRM als ambitie (zie [Toekomstvisie](../toekomstvisie.md))
+4. **Aansluiting op standaarden**: de ABR en het domeinmodel Archeologie van het GGM nu, CIDOC CRM en Linked Open Data als ambitie (zie [Toekomstvisie](../toekomstvisie.md))
 
 Zie [Doelstellingen](doelstellingen.md) voor hoe Wasstraat deze problemen systematisch oploste.

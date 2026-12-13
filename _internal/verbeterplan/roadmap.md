@@ -269,7 +269,7 @@ De Wasstraat bevindt zich op een kruispunt: succesvol bewezen in Delft, maar met
 ### Externe Partners
 - Pilot-gemeenten (data, feedback, testing)
 - Community members (contributions, feedback)
-- Stichting Reuvens (projectleiding, visie)
+- Stichting Reuvens (financier via het Innovatiefonds Nederlandse Archeologie)
 - Universiteiten (research, validation)
 
 ---
@@ -291,7 +291,7 @@ De precieze kosten hangen af van organisatorische keuzes, maar indicatief:
 
 ## Volgende Stappen
 
-1. **Stakeholder alignment**: Commitment van Delft, Reuvens, pilots
+1. **Stakeholder alignment**: Commitment van Delft en de pilotgemeenten
 2. **Team assembly**: Recruitment van dev team
 3. **Sprint planning**: Gedetailleerde planning van Fase 1
 4. **Infrastructure setup**: Development environment, CI/CD, monitoring

@@ -283,7 +283,7 @@ async def list_opgraving_by_perceel(
 # Governance document
 Data Stewardship:
   archeologische_data:
-    owner: "Gemeente Delft / Stichting Reuvens"
+    owner: "Gemeente Delft"
     custodian: "Wasstraat platform"
     access_model: "Read via GGM API, Write via authenticated upload"
     retention: "Permanent (erfgoed)"
@@ -331,7 +331,7 @@ open_standards:
 - Goedkeurt publicatie en delen
 - Beslist over dataretentie
 
-### Data Custodian: Stichting Reuvens
+### Data Custodian: beheerder van de Wasstraat (nog te beleggen)
 - Onderhoudt Wasstraat platform
 - Zorgt voor data-kwaliteit
 - Faciliteert wetenschappelijk gebruik
@@ -377,7 +377,7 @@ Opgraving X "Rembrandtplein 2023"
 
 ## Intellectual Property & Attribution
 
-- **Datasets**: CC-BY 4.0 (with attribution to city/Reuvens)
+- **Datasets**: CC-BY 4.0 (with attribution to the municipality)
 - **Metadata**: Open data
 - **Original excavation reports**: Separate copyright (usually public domain after 25 yrs)
 - **Researcher contributions**: Cited, with option for CC-BY-NC

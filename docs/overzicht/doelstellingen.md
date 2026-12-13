@@ -1,7 +1,7 @@
 # Doelstellingen: Onze Ambities
 
-!!! note "Ambities"
-    Deze pagina beschrijft de doelen van het project. Een deel is gerealiseerd (een configureerbare pipeline, open source, installatie uit gepubliceerde images), een deel is toekomstvisie; dat staat apart in [Toekomstvisie](../toekomstvisie.md).
+!!! note "Doelen en stand"
+    Deze pagina beschrijft de doelen van het project en per doel wat ervan is gerealiseerd. Wat nog ambitie is, staat uitgewerkt in [Toekomstvisie](../toekomstvisie.md).
 
 ## Kernvisie
 
@@ -11,90 +11,76 @@ Wasstraat streeft ernaar om archeologische data-integratie van een moeizame, han
 
 ### 1. Generieke en Configureerbare Aanpak
 
-**Doel:** Het systeem moet werk voor diverse gemeenten, zonder dat de code voor elk geval opnieuw geschreven hoeft te worden.
+**Doel:** Het systeem moet werken voor diverse gemeenten, zonder dat de code voor elk geval opnieuw geschreven hoeft te worden.
 
-**Implementatie:**
+**Gerealiseerd:**
 
-- **Metagegevens-gestuurde mapping**: Transformatieregels worden gespecificeerd als configuratie, niet gehard-coded
-- **Plug-and-play connectors**: Nieuwe databronnen kunnen worden toegevoegd via configuratie
-- **Crossviews** (toekomstvisie): verbanden tussen bronnen zichtbaar maken
-- **Themaplaten**: Herbruikbare transformatiepatterns voor veelvoorkomende gegevenstypen
+- **Configuratie-gestuurde mapping**: tabel- en kolomnamen van de bronnen staan in de harmonisatie-Excel, niet in de code
+- **Correcties buiten de code**: afwijkende codes, uit te sluiten paden en voorrangsregels staan in `correcties.yml`
+- **Gemeenteprofielen**: de logica voor het herkennen van projectcodes en bestandsnamen staat per gemeente in een profiel
+- **Synthetische voorbeelddata** waarmee de hele keten zonder Delftse data te doorlopen is, met het Delftse profiel en met het basisprofiel
 
-Dit maakt migratie naar andere gemeenten veel sneller en goedkoper.
+**Ambitie:** nieuwe objecttypen volledig vanuit de configuratie, profielen als configuratie in plaats van code, en crossviews die verbanden tussen bronnen zichtbaar maken (zie [Toekomstvisie](../toekomstvisie.md)).
+
+Zie [Configuratie](../componenten/configuratie.md) en [Gemeenteprofielen](../componenten/gemeenteprofielen.md).
 
 ### 2. Open Source en Openheid
 
-**Doel:** Transparantie, herbruikbaarheid, en langterm duurzaamheid.
+**Doel:** Transparantie, herbruikbaarheid en duurzaamheid op de lange termijn.
 
-**Implementatie:**
+**Gerealiseerd:**
 
-- Uitgifte onder **EUPL-licentie** (open source, commercieel gebruik toegestaan)
-- Volledige code en documentatie op **GitHub** gepubliceerd
-- Community-driven ontwikkeling met bijdragen van andere gemeenten
-- Geen vendor lock-in; gebruikers kunnen het systeem aanpassen
+- Uitgifte onder de **EUPL-1.2** (open source, commercieel gebruik toegestaan)
+- Volledige code en documentatie openbaar op **GitHub**
+- Kant-en-klare images per versie, zodat een gemeente installeert zonder te bouwen (zie [Installatie met images](../deployment/installatie-met-images.md))
+- Geen vendor lock-in: gebruikers kunnen het systeem aanpassen
+- Bijdragen van buiten zijn welkom; de gemeente Den Haag droeg verbeteringen bij aan installatie en configuratie
 
 !!! quote "Publieke Waarde"
-    Open source zorgt ervoor dat investeringen in data-harmonisatie geld oplevert voor de gehele publieke sector, niet slechts voor één organisatie.
+    Open source zorgt ervoor dat investeringen in data-harmonisatie iets opleveren voor de gehele publieke sector, niet slechts voor één organisatie.
 
-### 3. Integratie met Gemeentelijk Gegevensmodel (GGM)
+### 3. Aansluiting op het Gemeentelijk Gegevensmodel (GGM)
 
 **Doel:** Aansluiting bij de standaard data-architectuur van gemeenten.
 
-**Implementatie:**
+**Gerealiseerd:** het gegevensmodel van de Wasstraat volgt het domeinmodel Archeologie van het [GGM](https://www.gemeentelijkgegevensmodel.nl): dezelfde kernentiteiten (project, vindplaats, put, vlak, spoor, vulling, vondst, artefact) en hetzelfde depotmodel. De Wasstraat brengt gemeentelijke data daarmee naar een model dat landelijk voor gemeenten is gedefinieerd. Zie [Gegevensmodel](../architectuur/gegevensmodel.md#aansluiting-op-het-ggm) voor de entiteiten naast elkaar.
 
-- Mapping van archeologische entiteiten naar **GGM-concepten**
-- Compatibiliteit met common data models
-- Facilitering van data-uitwisseling met andere gemeentelijke informatiesystemen (gebouwen, kadaster, etc.)
-
-Dit maakt het mogelijk om archeologische data naast andere basisregistraties te positioneren.
+**Ambitie:** uitwisseling met andere gemeentelijke informatiesystemen (gebouwen, kadaster, vergunningen) via het GGM, en een export volgens de databasedefinities van het GGM.
 
 ### 4. Ondersteuning van Meerdere Gemeenten
 
-**Doel:** Schaalbare deployment naar Nederlandse gemeenten.
+**Doel:** De Wasstraat inzetbaar maken voor andere Nederlandse gemeenten dan Delft.
 
-**Ambities:**
+**Gerealiseerd:** de Wasstraat is generiek gemaakt in het project *Innovatie Wasstraat Archeologische Data* (2025-2026), met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens. De Delftse aannames zijn uit de code gehaald; een gemeente stelt de Wasstraat in met een gemeenteprofiel, de harmonisatie-Excel en `correcties.yml`, en installeert hem uit gepubliceerde images.
 
-- Uitbreiding vanuit Delft naar minstens 5-10 andere gemeenten in eerste fase
-- Harmonisatie van methodologieën tussen gemeenten
-- Shared learnings en best practices
+**Ambitie:**
 
-**Stichting Reuvens Innovatieproject:**
-
-Dit ambitie wordt ondersteund via het innovatieproject van Stichting Reuvens, dat Wasstraat financiert als generieke oplossing voor Nederlandse erfgoeddata.
+- Toepassing bij meer gemeenten, onder meer bij de overstap naar een nieuw registratiesysteem
+- Harmonisatie van werkwijzen tussen gemeenten
+- Gedeelde lessen en voorbeelden
 
 ### 5. FAIR Data Principes
 
-**Doel:** Archeologische gegevens moeten aan het FAIR-stelsel voldoen.
+**Doel:** Archeologische gegevens moeten aan de FAIR-principes voldoen.
 
-**Implementatie:**
-
-- **F (Findable)**: Metadata-indexering via nationale zoekdiensten
-- **A (Accessible)**: Publieke interfaces en API's voor gegevenstoegang
-- **I (Interoperable)**: Gebruik van standaard RDF, CIDOC CRM, URIs
-- **R (Reusable)**: Duidelijke licenties, provenance-tracking, documentatie
-
-!!! info "FAIR in Praktijk"
-    Een onderzoeker aan de Universiteit van Amsterdam kan op dezelfde manier gegevens uit Delft, Utrecht en Amsterdam bevragen.
+| Principe | Gerealiseerd | Ambitie |
+|----------|--------------|---------|
+| **F (Findable)** | Zoekindex over alle gegevens binnen de installatie | Metadata vindbaar via landelijke zoekdiensten |
+| **A (Accessible)** | Webapplicatie en eerste API-endpoints | Publieke interfaces en API's |
+| **I (Interoperable)** | Eén doelmodel dat het GGM volgt; ABR-thesaurus voor materialen | RDF, CIDOC CRM en URI's per entiteit |
+| **R (Reusable)** | Open licentie, het bronrecord bewaard bij elk resultaat, documentatie | Gepubliceerde datasets met herkomstgegevens |
 
 ### 6. Aansluiting Nationale Standaarden
 
 **Doel:** Integratie met landelijke erfgoed-infrastructuur.
 
-**Standaarden en Registers:**
-
-| Standaard | Doel |
-|-----------|------|
-| **ABR** (Archeologische Basisregistratie) | Nationale definitie van archeologische concepten |
-| **Archis** | Landelijk informatiesysteem voor erfgoed |
-| **CIDOC CRM** | Semantische beschrijving van culturele objecten |
-| **DANS e-Depot** | Lange-termijn archivering van onderzoeksdata |
-
-**Implementatie:**
-
-- URIs die verwijzen naar ABR-thesaurus termen
-- Export naar CIDOC CRM-RDF voor interoperabiliteit
-- Mogelijkheid om datasets aan te leveren aan DANS voor archivering
-- Aansluiting op Archis voor landelijk overzicht
+| Standaard | Doel | Stand |
+|-----------|------|-------|
+| **ABR** (Archeologisch Basisregister) | Landelijke definitie van archeologische begrippen | Gerealiseerd: artefacten verwijzen naar ABR-materialen en -submaterialen |
+| **GGM** | Gemeentelijk Gegevensmodel | Gerealiseerd: het gegevensmodel volgt het domeinmodel Archeologie |
+| **Archis** | Landelijk archeologisch informatiesysteem | Ambitie |
+| **CIDOC CRM** | Semantische beschrijving van cultureel erfgoed | Ambitie |
+| **DANS e-Depot** | Langetermijnarchivering van onderzoeksdata | Ambitie |
 
 ### 7. Technische Innovatie
 
@@ -122,19 +108,17 @@ Dit toont aan dat erfgoeddata net zo geavanceerd beheerd kan worden als bedrijfs
 - **Exports naar BI-gereedschap** zoals Power BI of Tableau (ambitie)
 - **Rapporten**: automatisch gegenereerde overzichten en analyses (ambitie; per verwerkingsrun is er al een verwerkingsrapport)
 
-!!! success "Inclusieve Benadering"
-    Van niet-technische erfgoed-curators tot data scientists: iedereen vindt een interface die past.
+## Stand per succescriterium
 
-## Succescriteria
-
-De realisatie van Wasstraat is succesvol wanneer:
-
-✓ **Generieke software** die zonder code-aanpassingen in ≥3 gemeenten is ingezet
-✓ **Open source community** met bijdragen van organisaties buiten E-Space
-✓ **FAIR-gevalideerde datasets** beschikbaar via nationale portals
-✓ **Onderzoeksresultaten** gebaseerd op Wasstraat-data gepubliceerd in toonaangevende vakliteratuur
-✓ **Kosteneffectiviteit** aangetoond: harmonisatie in minder tijd tegen lagere kosten
-✓ **Duurzaamheid** gegarandeerd via Stichting Reuvens als host-organisatie
+| Criterium | Stand |
+|-----------|-------|
+| **Generieke software** die zonder code-aanpassingen bij meerdere gemeenten is in te zetten | Gerealiseerd als software: de Delftse collectie is er volledig mee verwerkt, en de keten is getest met synthetische data met het Delftse profiel en het basisprofiel. Een gemeente met een eigen naamgeving van bestanden heeft daarvoor een eigen profiel nodig |
+| **Open source** met bijdragen van organisaties buiten E-Space | Gerealiseerd: bijdragen van de gemeente Den Haag |
+| **Aansluiting op het GGM** | Gerealiseerd: het gegevensmodel volgt het domeinmodel Archeologie |
+| **FAIR-datasets** beschikbaar via landelijke portalen | Ambitie |
+| **Onderzoek** op basis van data uit de Wasstraat | Ambitie |
+| **Kosteneffectiviteit** van harmonisatie met de Wasstraat | Niet gemeten |
+| **Beheer** na afloop van het innovatieproject | E-Space beheert de repository; afspraken met afnemers over beheer en het terugleveren van verbeteringen zijn een vervolgstap |
 
 ## Leeswijzer
 

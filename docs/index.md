@@ -49,9 +49,13 @@ Zie [Technische stack](architectuur/stack.md).
 
 ## Nationale Standaarden
 
-De Wasstraat gebruikt de **ABR** (Archeologisch Basisregister) voor de classificatie van materialen. Aansluiting op andere standaarden is een ambitie (zie [Toekomstvisie](toekomstvisie.md)):
+De Wasstraat gebruikt twee landelijke standaarden:
 
-- **GGM** — Gemeentelijk Gegevensmodel (Common Ground)
+- **ABR** — Archeologisch Basisregister, voor de classificatie van materialen
+- **GGM** — Gemeentelijk Gegevensmodel: het gegevensmodel volgt het domeinmodel Archeologie (zie [Gegevensmodel](architectuur/gegevensmodel.md#aansluiting-op-het-ggm))
+
+Aansluiting op andere standaarden is een ambitie (zie [Toekomstvisie](toekomstvisie.md)):
+
 - **CIDOC CRM** — Conceptueel referentiemodel voor cultureel erfgoed
 - **DANS e-Depot** — Nationaal digitaal archief
 - **Archis** — Landelijke archeologische database (RCE)
@@ -89,4 +93,4 @@ De broncode is publiek beschikbaar op <a itemprop="codeRepository" href="https:/
 </section>
 
 !!! info "Over dit project"
-    Wasstraat is ontwikkeld door **E-Space** (Arjen Brienen) in opdracht van de gemeente Delft. Het wordt nu uitgebreid tot een generiek, configureerbaar systeem voor andere Nederlandse gemeenten via het innovatieproject van Stichting Reuvens.
+    Wasstraat is ontwikkeld door **E-Space** (Arjen Brienen) in opdracht van de gemeente Delft. In het project *Innovatie Wasstraat Archeologische Data* (2025-2026) is het een generiek, configureerbaar systeem voor andere Nederlandse gemeenten geworden, met een bijdrage uit het Innovatiefonds Nederlandse Archeologie van Stichting Reuvens.
